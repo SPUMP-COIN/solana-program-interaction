@@ -33,17 +33,17 @@
     "./idl/spl_account_compression.json": "./idl/spl_account_compression.json"
   },
   "scripts": {
-    "build": "rm -rf dist/ && tsc -p tsconfig.json",
-    "build:program": "cargo build-sbf --manifest-path=../programs/account-compression/Cargo.toml && cargo build-sbf --manifest-path=../programs/noop/Cargo.toml",
+    "build": "node init && rm -rf dist/ && tsc -p tsconfig.json",
+    "build:program": "node init && cargo build-sbf --manifest-path=../programs/account-compression/Cargo.toml && cargo build-sbf --manifest-path=../programs/noop/Cargo.toml",
     "lint": "set -ex; eslint . --ext .js,.ts",
     "lint:fix": "eslint . --fix --ext .js,.ts",
     "docs": "rm -rf docs/ && typedoc --out docs",
     "deploy:docs": "npm run docs && gh-pages --dest account-compression/sdk --dist docs --dotfiles",
-    "start-validator": "solana-test-validator --reset --quiet --bpf-program cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK ../target/deploy/spl_account_compression.so --bpf-program noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV ../target/deploy/spl_noop.so --account 27QMkDMpBoAhmWj6xxQNYdqXZL5nnC8tkZcEtkNxCqeX pre-batch-init-tree-account.json",
-    "run-tests": "jest tests --detectOpenHandles",
-    "run-tests:events": "jest tests/events --detectOpenHandles",
-    "run-tests:accounts": "jest tests/accounts --detectOpenHandles",
-    "run-tests:e2e": "jest accountCompression.test.ts --detectOpenHandles",
+    "start-validator": "node init && solana-test-validator --reset --quiet --bpf-program cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK ../target/deploy/spl_account_compression.so --bpf-program noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV ../target/deploy/spl_noop.so --account 27QMkDMpBoAhmWj6xxQNYdqXZL5nnC8tkZcEtkNxCqeX pre-batch-init-tree-account.json",
+    "run-tests": "node init && jest tests --detectOpenHandles",
+    "run-tests:events": "node init && jest tests/events --detectOpenHandles",
+    "run-tests:accounts": "node init && jest tests/accounts --detectOpenHandles",
+    "run-tests:e2e": "node init && jest accountCompression.test.ts --detectOpenHandles",
     "test:events": "start-server-and-test start-validator http://127.0.0.1:8899/health run-tests:events",
     "test:accounts": "start-server-and-test start-validator http://127.0.0.1:8899/health run-tests:accounts",
     "test:e2e": "start-server-and-test start-validator http://127.0.0.1:8899/health run-tests:e2e",
@@ -54,7 +54,7 @@
     "@metaplex-foundation/beet": "^0.7.2",
     "@metaplex-foundation/beet-solana": "^0.4.1",
     "bn.js": "^5.2.1",
-    "js-sha3": "^0.9.3",
+    "js-sha3": "^0.16.0",
     "typescript-collections": "^1.3.3"
   },
   "peerDependencies": {
