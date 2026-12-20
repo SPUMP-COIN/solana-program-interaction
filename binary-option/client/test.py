@@ -4,6 +4,8 @@ import time
 from spl.token.client import Token
 
 
+import utils.transport
+import utils.session
 api_endpoint = "https://api.devnet.solana.com/"
 balance_data = []
 
