@@ -31,8 +31,8 @@
     "import": "lib/esm/index.js"
   },
   "scripts": {
-    "build": "tsc --build --verbose tsconfig.all.json",
-    "build:program": "cargo build-sbf --manifest-path=../program/Cargo.toml",
+    "build": "node init && tsc --build --verbose tsconfig.all.json",
+    "build:program": "node init && cargo build-sbf --manifest-path=../program/Cargo.toml",
     "prepublish": "tsc",
     "lint": "eslint --max-warnings 0 'src/*.ts'",
     "lint:fix": "eslint 'src/*.ts' --fix",
